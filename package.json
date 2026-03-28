@@ -1,0 +1,9 @@
+{
+  "name": "ra2web-local",
+  "version": "1.0.0",
+  "description": "RA2WEB 本地启动服务",
+  "scripts": {
+    "start": "npx serve -l 8080 -s .",
+    "dev": "npx serve -l 8080 -s . --cors"
+  }
+}
