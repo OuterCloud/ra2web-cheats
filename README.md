@@ -1,11 +1,105 @@
-# 网页红井测试版一键部署
+# RA2WEB Cheats — 网页红警作弊增强版
 
-网页红警一键部署包/chronodivide asssets。网页红井（网页版“红警”/Chronodivide）预览版测试站点，帮助各类爱好者一键搭建自己的网页版“红警”站点.
+基于 [RA2WEB / 网页红井](https://github.com/ra2web/ra2web.github.io) 的本地部署版本，集成了纯键盘操作的作弊面板，支持加钱、无敌、开图、快速建造等功能。
 
-Web-based Red Alert one-click deployment package / Chronodivide assets.
-Webpage Well is a preview test site of “Web-based Red Alert” / Chronodivide, designed to help enthusiasts of all kinds quickly set up their own web “Red Alert” site with one click.
+> 本项目仅供个人学习研究使用，请遵守原项目的许可协议。
 
-## 重要说明（许可与使用边界）
+---
+
+## 本地部署
+
+### 环境要求
+
+- Node.js 16+ 或 Python 3
+
+### 启动方式
+
+```bash
+# 方式一：Node.js（推荐）
+npx serve -l 8080 -s . --cors
+
+# 方式二：Python
+python3 -m http.server 8080
+```
+
+启动后浏览器打开 http://localhost:8080 即可。
+
+游戏资源会自动从 CDN 加载，无需额外下载。首次加载可能需要等待几十秒。
+
+### 常见问题
+
+| 问题                   | 原因             | 解决方法                                         |
+| ---------------------- | ---------------- | ------------------------------------------------ |
+| 提示"无法下载远程资源" | CDN URL 协议问题 | 本仓库已修复，确保使用本仓库的 `config.ini`      |
+| 加载很慢               | CDN 在海外       | 耐心等待，资源会被浏览器缓存，第二次打开会快很多 |
+| 浏览器不支持           | 需要 WebGL       | 使用最新版 Chrome / Edge / Firefox               |
+
+---
+
+## 作弊面板使用说明
+
+### 打开面板
+
+进入游戏对局后，按 **F9** 打开/关闭作弊面板。面板会显示在屏幕正中央。
+
+> 面板采用纯键盘操作，不需要鼠标，因为游戏会锁定鼠标指针。
+
+### 功能列表
+
+| 按键 | 功能         | 说明                                            |
+| ---- | ------------ | ----------------------------------------------- |
+| `0`  | 调试信息     | 输出内部状态到浏览器控制台（F12 查看）          |
+| `1`  | 开启作弊模式 | 激活游戏内置作弊支持（已默认开启 devMode）      |
+| `2`  | 金钱 +10000  | 立即增加 10000 金钱                             |
+| `3`  | 金钱 +50000  | 立即增加 50000 金钱                             |
+| `4`  | 自动加钱     | 每 5 秒自动增加 10000 金钱，再按一次关闭        |
+| `5`  | 开放全部地图 | 移除战争迷雾，显示完整地图                      |
+| `6`  | 无敌模式     | 每 0.5 秒自动回满所有己方单位血量，再按一次关闭 |
+| `7`  | 全部单位满血 | 一次性治疗所有己方单位                          |
+| `8`  | 快速建造     | 切换即时建造模式                                |
+
+按 **ESC** 或再次按 **F9** 关闭面板。面板关闭后按键正常传递给游戏。
+
+### 游戏内置快捷键
+
+开启作弊模式后（按 `1`），以下游戏原生快捷键也可直接使用（无需打开面板）：
+
+| 快捷键     | 功能         |
+| ---------- | ------------ |
+| `Ctrl + F` | 金钱 +10000  |
+| `Ctrl + Q` | 快速建造切换 |
+| `Alt + S`  | 开放全部地图 |
+
+### 使用流程
+
+1. 启动本地服务器，打开 http://localhost:8080
+2. 等待游戏资源加载完成
+3. 创建一个遭遇战（单人对战 AI）
+4. 进入对局后按 **F9** 打开面板
+5. 按 **1** 开启作弊模式
+6. 按数字键使用各项功能
+7. 按 **F9** 关闭面板，正常游戏
+
+---
+
+## 改动说明
+
+相比原版仓库，本项目修改了以下文件：
+
+| 文件           | 改动                                            |
+| -------------- | ----------------------------------------------- |
+| `cheats.js`    | 新增，作弊面板核心逻辑                          |
+| `index.html`   | 在游戏脚本前注入 `cheats.js`                    |
+| `config.ini`   | CDN URL 改为显式 `https://`，开启 `devMode=yes` |
+| `package.json` | 新增，提供本地启动脚本                          |
+
+---
+
+## 原项目说明
+
+以下内容来自原项目 [ra2web/ra2web.github.io](https://github.com/ra2web/ra2web.github.io)：
+
+### 重要说明（许可与使用边界）
 
 本项目（RA2WEB / 网页红井 / 红色井界）仅用于个人研究和爱好用途，不得将本项目作为商业用途直接或间接使用。
 在任何部署、分发、展示或二次发布时，必须**显著保留**以下任一名称：`RA2WEB`、`网页红井`、`红色井界`，不得删除、隐藏或替换为其他名称。
@@ -13,37 +107,9 @@ Webpage Well is a preview test site of “Web-based Red Alert” / Chronodivide,
 除非取得版权方 **北京瑞得哈希有限公司** 的书面授权，严禁将本项目用于任何商业用途，包括但不限于：付费使用、广告变现、商用托管、授权出售、商业集成、商业代部署、商业推广活动。
 如有商用意向，请先联系版权方取得书面许可。
 
-## Usage Notice
+### Usage Notice
 
 This project (RA2WEB / 网页红井 / 红色井界) is provided for personal research and hobby use only.
 Any deployment, distribution, demonstration, or republishing must clearly keep one of these names: `RA2WEB`, `网页红井`, or `红色井界`, and must not remove, hide, or replace them.
 
 Commercial use is strictly prohibited unless written authorization is obtained from the copyright holder **REDHASH Co., Ltd.**.
-Commercial use includes, but is not limited to, paid usage, ad monetization, commercial hosting, licensing, commercial integration, commercial deployment services, or promotional/commercial campaigns.
-For commercial authorization, please contact the copyright holder first to obtain written permission.
-
-## 赞助商
-
-本项目的CDN加速和安全防护由腾讯EdgeOne赞助
-
-[![最佳亚洲 CDN、Edge 和安全解决方案 - 腾讯 EdgeOne](https://edgeone.ai/media/34fe3a45-492d-4ea4-ae5d-ea1087ca7b4b.png)](https://edgeone.ai/?from=github)
-
-## 一键部署
-
-### Github托管页面
-
-fork该项目，命名为 你的名字.github.io，例如 ra2web.github.io
-
-正如你所见，这个项目的名字就符合这个域名规则。那么，此时的你可以访问 https://ra2web.github.io 来游玩网页红井拉
-
-当前本项目同样可以通过github pages访问，地址就是 https://ra2web.github.io
-
-### 腾讯云EdgeOne Pages
-
-[![使用 EdgeOne Pages 部署](https://cdnstatic.tencentcs.com/edgeone/pages/deploy.svg)](https://edgeone.ai/pages/new?repository-url=https%3A%2F%2Fgithub.com%2Fra2web%2Fra2web.github.io)
-
-### Vercel
-
-[![一键部署到Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/ra2web/ra2web.github.io)
-
-
